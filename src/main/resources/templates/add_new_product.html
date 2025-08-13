@@ -1,0 +1,121 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <title>Coffee Shop Menu</title>-->
+
+<!--  &lt;!&ndash; Tailwind CDN &ndash;&gt;-->
+<!--  <script src="https://cdn.tailwindcss.com"></script>-->
+
+<!--  &lt;!&ndash; Extend Tailwind with coffee brown colors &ndash;&gt;-->
+<!--  <script>-->
+<!--    tailwind.config = {-->
+<!--      theme: {-->
+<!--        extend: {-->
+<!--          colors: {-->
+<!--            brown: {-->
+<!--              600: '#6f4e37', // coffee brown-->
+<!--              700: '#5a3d2b'  // darker coffee brown-->
+<!--            }-->
+<!--          }-->
+<!--        }-->
+<!--      }-->
+<!--    }-->
+<!--  </script>-->
+<!--</head>-->
+<!--<body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen p-4">-->
+
+<!--<h1 class="text-4xl font-bold text-brown-600 mb-4">-->
+<!--  Welcome to the Coffee Shop!-->
+<!--</h1>-->
+<!--<h2 class="text-2xl text-brown-600 mb-8">-->
+<!--  Our Menu-->
+<!--</h2>-->
+
+<!--<form th:action="@{/products/addNewProduct}" method="post"-->
+<!--      class="bg-white shadow-lg rounded-lg p-6 w-full max-w-sm space-y-4">-->
+
+<!--  <div>-->
+<!--    <label for="id" class="block text-sm font-medium text-gray-700">ID:</label>-->
+<!--    <input type="number" id="id" name="id"-->
+<!--           class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-brown-600 focus:border-brown-600">-->
+<!--  </div>-->
+
+<!--  <div>-->
+<!--    <label for="name" class="block text-sm font-medium text-gray-700">Name:</label>-->
+<!--    <input type="text" id="name" name="name"-->
+<!--           class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-brown-600 focus:border-brown-600">-->
+<!--  </div>-->
+
+<!--  <div>-->
+<!--    <label for="price" class="block text-sm font-medium text-gray-700">Price:</label>-->
+<!--    <input type="number" id="price" name="price"-->
+<!--           class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-brown-600 focus:border-brown-600">-->
+<!--  </div>-->
+
+<!--  <button type="submit"-->
+<!--          class="w-full bg-brown-600 hover:bg-brown-700 text-white font-bold py-2 px-4 rounded-md transition duration-200">-->
+<!--    Add Product-->
+<!--  </button>-->
+<!--</form>-->
+
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Coffee Shop Menu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+
+<div class="w-full max-w-md bg-white shadow-lg rounded-xl p-8 border border-gray-200">
+  <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Add New Coffee Item</h1>
+
+  <form action="#" th:action="@{/saveProductcontroller}" th:object="${product}" method="post" class="space-y-5">
+
+    <!-- ID -->
+    <div>
+      <label for="id" class="block text-gray-700 font-medium mb-1">Id</label>
+      <input type="text" id="id" th:field="*{id}"
+             class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm
+                      focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+                      transition duration-200 ease-in-out" />
+    </div>
+
+    <!-- Name -->
+    <div>
+      <label for="name" class="block text-gray-700 font-medium mb-1">Name</label>
+      <input type="text" id="name" th:field="*{name}"
+             class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm
+                      focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+                      transition duration-200 ease-in-out" />
+    </div>
+
+    <!-- Price -->
+    <div>
+      <label for="price" class="block text-gray-700 font-medium mb-1">Price</label>
+      <input type="text" id="price" th:field="*{price}"
+             class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm
+                      focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+                      transition duration-200 ease-in-out" />
+    </div>
+
+    <!-- Submit Button -->
+    <div>
+      <button type="submit"
+              class="w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg
+                       shadow-md hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-500
+                       transition duration-200 ease-in-out">
+        Save New Item
+      </button>
+    </div>
+
+  </form>
+</div>
+
+</body>
+</html>
